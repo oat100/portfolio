@@ -78,6 +78,11 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 .hero-copy .w{display:inline-block;white-space:nowrap}
 .hero-copy .ch{display:inline-block;opacity:0;will-change:transform,filter,opacity}
 .hero-copy.ready .ch{opacity:1}
+/* 이름(백귀리) 형광펜: 타이틀이 다 나오면 왼쪽에서 오른쪽으로 쓱 칠해짐 */
+.hero-copy .name{position:relative;isolation:isolate}
+.hero-copy .name::before{content:"";position:absolute;z-index:-1;left:-.08em;right:-.08em;bottom:.06em;height:.36em;border-radius:.06em;background:rgba(221,178,74,.5);transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease) .15s}
+.hero-copy.ready .name::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.hero-copy .name::before{transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.hero-copy .ch{opacity:1}}
 @media (prefers-reduced-motion:reduce){.reveal:not(.in){opacity:1}.reveal.in{animation:none}}
 
@@ -104,10 +109,10 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 /* BI: 귀리 한 알 */
 .bi{display:flex;align-items:center}
 .bi img{height:46px;width:auto}
-.menu{display:flex;gap:40px;align-self:stretch}
-.menu a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:14.5px;letter-spacing:.04em;color:var(--ink-2);transition:color .2s}
+.menu{display:flex;gap:44px;align-self:stretch}
+.menu a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px;letter-spacing:.04em;color:var(--ink-2);transition:color .2s}
 /* 메뉴 사이 얇은 세로 구분선 */
-.menu a+a::before{content:"";position:absolute;left:-20px;top:50%;width:1px;height:20px;background:var(--line);transform:translateY(-50%)}
+.menu a+a::before{content:"";position:absolute;left:-22px;top:50%;width:1px;height:20px;background:var(--line);transform:translateY(-50%)}
 /* 지금 보고 있는 메뉴: GNB 아랫선에 굵은 강조선 */
 .menu a::after{content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--mustard);transform:scaleX(0);transition:transform .3s var(--ease)}
 .menu a.on::after{transform:scaleX(1)}
@@ -115,7 +120,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 /* 굵어져도 메뉴 폭이 흔들리지 않게 굵은 글자 폭을 미리 확보 */
 .menu b{display:inline-flex;flex-direction:column;align-items:center}
 .menu b::after{content:attr(data-t);font-weight:700;height:0;visibility:hidden;overflow:hidden;pointer-events:none}
-.menu a small{font-family:var(--sans);font-size:12px;letter-spacing:0;color:var(--ink-3);margin-top:3px}
+.menu a small{font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--ink-3);margin-top:3px}
 .menu a:hover,.menu a.on{color:var(--ink)}
 .menu b{font-weight:400}
 
@@ -251,6 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:4
 /* 푸터 BI: GNB와 같은 귀리 한 알 (조금 크게) */
 .foot-bi img{height:46px}
 footer p{font-size:13px;font-weight:300;color:var(--ink-2);line-height:1.8;text-align:right}
+/* 최적화 해상도 안내 */
+footer p .foot-opt{display:block;margin-top:6px;font-size:12px;color:var(--ink-3)}
 /* 푸터 왼편: BI + 연락처 (눌러서 복사) */
 .foot-left{display:flex;align-items:center;gap:28px}
 .foot-contact{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
@@ -592,7 +599,7 @@ footer p{font-size:13px;font-weight:300;color:var(--ink-2);line-height:1.8;text-
         <li><small>이메일</small><span class="copy-link" role="button" tabindex="0" data-copy="oatrice100@gmail.com" data-msg="이메일 주소가 복사되었어요">oatrice100@gmail.com</span></li>
       </ul>
     </div>
-    <p>작지만 속은 꽉 찬 귀리처럼, 알찬 기획자 백귀리입니다.<br>@ 2026 Baek kwiri Portfolio. All rights reserved.</p>
+    <p>작지만 속은 꽉 찬 귀리처럼, 알찬 기획자 백귀리입니다.<br>@ 2026 Baek kwiri Portfolio. All rights reserved.<small class="foot-opt">이 웹사이트는 1920×1080에 최적화되어 있습니다.</small></p>
   </div>
 </footer>
 
@@ -790,6 +797,11 @@ SB.forEach(([id,base,kind,role,others])=>{
     tags:[...b.tags.filter(t=>t!=="입선").slice(0,2),"화면설계"]};
 });
 P.sb_nop.wip=true;   // 놉 스토리보드: 제작 중 (미리보기 칸에 '제작중')
+/* 스토리보드 진행 인원: 전체 프로젝트 인원 중 화면설계서를 작성한 인원 (각 SB 표지의 '작성자' 기준) → "2/6명" */
+const SB_WRITERS={sb_twosome:["김아현","백귀리"], sb_medi:["백귀리","윤다은","한수현"], sb_nop:["백귀리"],
+  sb_oreum:["이준석","백귀리"], sb_hana:["김아현","백귀리","한수현"]};
+Object.entries(SB_WRITERS).forEach(([id,w])=>{const total=parseInt(P[id].people)||w.length;
+  P[id].people=`${w.length}/${total}명 — ${w.join("·")}`;});
 /* 스토리보드 미리보기: 화면설계서 PDF에서 내용이 많은 쪽 4장씩 (img/shots/sb-*) */
 const SB_SHOTS={
   sb_twosome:["sb-twosome-04","sb-twosome-10","sb-twosome-14","sb-twosome-21"],
