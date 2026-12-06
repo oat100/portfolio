@@ -366,6 +366,8 @@ footer p .foot-opt{display:block;margin-top:6px;font-size:12px;color:var(--ink-3
 /* 수상 배지 바깥 왼쪽 트로피 아이콘 (배지와 세로 가운데 맞춤) */
 .m-info dd.award .award-ico{display:inline-block;height:22px;width:auto;vertical-align:middle;margin-right:8px;position:relative;top:-1px}
 .m-info dd.award mark{vertical-align:middle}
+/* 수상이 여러 개면 한 줄에 하나씩 */
+.m-info dd.award .aw{display:block}.m-info dd.award .aw+.aw{margin-top:8px}
 .m-block{margin-top:60px;padding-top:44px;border-top:1px solid var(--line)}
 .m-why-h{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
 .m-why-h h3{font-size:28px;font-weight:700;letter-spacing:-.03em}
@@ -682,7 +684,7 @@ const P = {
     card:"고립·은둔형 쉬었음 청년을 위한 단계별 일상 회복 앱 서비스 ‘오름 oreum’ 기획서",
     title:"고립·은둔형 쉬었음 청년을 위한 단계별 일상 회복 앱 서비스 ‘오름 oreum’ 기획서",
     tags:["신규 기획","팀장","단계별 서비스 설계"], period:"2026.09 ~ 현재",
-    award:"캡스톤디자인 학과 우수작 선정", kind:"기획서 · 일상 회복 및 사회참여 지원 서비스",
+    award:["2026 계원예술대학교 달란트 창업경진대회 ‘달란트상’ 수상","캡스톤디자인 학과 우수작 선정"], kind:"기획서 · 일상 회복 및 사회참여 지원 서비스",
     one:"혼자 시작할 수 있는 작은 행동 미션을 통해 일상 회복에서 사회참여까지 단계적으로 연결하는 앱 서비스입니다.",
     people:"6명 — 배민서·백귀리·이나경·이연주·이준석·전예린", role:"팀장, 서비스 전체 기획, 발표",
     skills:"사용자 리서치 · 문제 정의 · 핵심 컨셉 도출 · 프로젝트 방향성 검토 · 단계별 서비스 설계 · 참여 동기 설계 · 정보구조 설계 · 화면설계 · 전시 기획",
@@ -1117,7 +1119,7 @@ const TOOL_LOGO = {Figma:"figma.png", ChatGPT:"chatgpt.png", Notion:"notion.svg"
 const toolChips=list=>(list||[]).filter(n=>TOOL_LOGO[n]).map(n=>`<img class="tool-logo" src="img/tools/${TOOL_LOGO[n]}" alt="${n}" title="${n}">`).join("");
 function infoRow(k,v,cls=""){const e=!v;
   // 수상은 형광펜처럼 강조, 수상 정보가 없으면 '-'
-  const val = e ? (k==="수상" ? "-" : "추후 업데이트") : (cls==="award" ? `<img class="award-ico" src="img/new/trophy.png" alt=""><mark>${v}</mark>` : v);
+  const val = e ? (k==="수상" ? "-" : "추후 업데이트") : (cls==="award" ? [].concat(v).map(x=>`<span class="aw"><img class="award-ico" src="img/new/trophy.png" alt=""><mark>${x}</mark></span>`).join("") : v);
   return `<dt>${k}</dt><dd class="${e?'none':cls}">${val}</dd>`;}
 function linkBtn(label,url,ink){return `<a class="btn" href="${url?encodeURI(url):'#'}" ${url?'target="_blank" rel="noopener"':'data-nofile'}>${label}</a>`;}
 function buttons(p){const deck=(p.deck?linkBtn("발표자료 보기",p.deck):"")+(p.site?linkBtn("웹사이트 보기",p.site):"");
