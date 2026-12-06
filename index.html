@@ -31,7 +31,7 @@
    TONE & MANNER — 크림색 종이 + 그레인, 채도 낮은 자연색(잎·머스터드·토마토·자두·흙), 그림자 없는 평면 일러스트
    ========================================================= */
 :root{
-  --bg:#FFFBF4; --paper:#FFFFFF; --soft:#EAE3D2; --line:#DDD5C1;
+  --bg:#F3EEE2; --paper:#FAF7EF; --soft:#EAE3D2; --line:#DDD5C1;
   --ink:#34382C; --ink-2:#6C6A5A; --ink-3:#A7A18D; --on-ink:#FAF7EF;
   --leaf:#5C7A3A; --sage:#9DAF78; --mustard:#DDB24A; --tomato:#D4563F; --plum:#6B3445; --earth:#7B6A4E;
   /* 서체: 굵은 그로테스크(큰 영문 제목) · 스크립트(로고) · 모노(작은 라벨) · 굵은 한글 디스플레이(히어로) · 본문 프리텐다드 */
@@ -64,7 +64,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 @keyframes rise{from{opacity:0;translate:0 56px}to{opacity:1;translate:0 0}}
 
 /* ---------- 로딩 화면: 귀리 다섯 알이 파도처럼 차례로 통통 ---------- */
-.loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#F8F4EB;transition:opacity .6s var(--ease),visibility .6s}
+.loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);transition:opacity .6s var(--ease),visibility .6s}
 .loader.done{opacity:0;visibility:hidden}
 .loader-grains{display:flex;gap:14px;align-items:flex-end;height:56px}
 .loader-grains i{position:relative;display:block;width:13px;height:28px;border-radius:50%;background:#E9D7AE;box-shadow:inset 0 0 0 1.5px #C9A26E;rotate:-18deg;animation:oatHop 1.2s cubic-bezier(.3,1.6,.5,1) infinite}
@@ -103,7 +103,7 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 .line-btn.dark:hover{background:var(--paper);color:var(--ink)}
 
 /* ---------- GNB ---------- */
-.gnb{position:fixed;inset:0 0 auto 0;height:var(--gnb);z-index:50;background:rgba(255,251,244,.92);backdrop-filter:blur(8px);transition:box-shadow .3s}
+.gnb{position:fixed;inset:0 0 auto 0;height:var(--gnb);z-index:50;background:rgba(243,238,226,.92);backdrop-filter:blur(8px);transition:box-shadow .3s}
 .gnb.solid{box-shadow:0 1px 0 var(--line)}
 .gnb .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 /* BI: 귀리 한 알 */
@@ -835,8 +835,8 @@ const HIST = {
     ["2025.03","계원예술대학교 디지털미디어디자인과 입학"],
     ["2025.02","개포고등학교 졸업"]]},
   award:{t:"수상내역", rows:[
-    ["2026.12","2026 계원예술대학교 달란트 창업경진대회 ‘달란트상’ 수상"],
-    ["2026.11","캡스톤디자인 학과 우수작 선정","쉬었음 청년 대상 일상회복 사회복귀 브릿지 앱 서비스 “오름 OREUM”"],
+    ["2026.12","2026 계원예술대학교 달란트 창업경진대회 ‘달란트상’ 수상","고립·은둔형 쉬었음 청년을 위한 단계별 일상 회복 앱 서비스 ‘오름 oreum’"],
+    ["2026.11","캡스톤디자인 학과 우수작 선정","고립·은둔형 쉬었음 청년을 위한 단계별 일상 회복 앱 서비스 ‘오름 oreum’"],
     ["2026.07","제32회 커뮤니케이션디자인 국제 어워드 기획 부문 ‘입선’","안산 다문화가정 의료 도우미 앱 서비스 “Medi-bridge” 기획서"],
     ["2026.07","제32회 커뮤니케이션디자인 국제 어워드 디지털미디어디자인 부문 ‘입선’","외국인 관광객 바가지 방지 앱 서비스 “NOP(놉)”"],
     ["2025.06","영상 기초 부문 연합 PT 우수작 선정","캠퍼스 속 숨은 기능 찾기 앱 서비스 캠파인더 기획 및 제작"]]},
