@@ -802,7 +802,7 @@ const SB = [
 ];
 SB.forEach(([id,base,kind,role,others])=>{
   const b=P[base], f=FILE_ID[base];
-  P[id]={...b, type:"스토리보드", kind, award:"", role: role || b.role,   /* 담당 역할: 따로 적지 않으면 해당 프로젝트와 같게 */ others, cats:[], deck:null, site:null, shots:null, review:null,
+  P[id]={...b, type:"스토리보드", kind, award:"", role: role || b.role,   /* 담당 역할: 따로 적지 않으면 해당 프로젝트와 같게 */ others, cats:["jook"], deck:null, site:null, shots:null, review:null,
     cover:`img/boards/board-${f}-cover.png`,
     images:{board:Array.from({length:BOARDS[f]},(_,i)=>`img/boards/board-${f}-${i+2}.png`)},
     card:b.card.replace(/(보고서|기획서|제안서)$/,"스토리보드"),
@@ -834,6 +834,7 @@ const CATS = [
   {id:"team", name:"비빔밥", desc:"팀 프로젝트", img:"img/new/bibimbap.png"},
   {id:"fresh", name:"갓 지은 밥", desc:"신규 서비스 기획", img:"img/new/rice-fresh.png"},
   {id:"fried", name:"볶음밥", desc:"기존 서비스 개선", img:"img/new/fried-rice.png", k:1.05},
+  {id:"jook", name:"죽", desc:"스토리보드", img:"img/new/jook.png"},   // 스토리보드만 모아보기
 ];
 
 /* 이력 */
