@@ -396,6 +396,15 @@ footer p .foot-opt{display:block;margin-top:6px;font-size:12px;color:var(--ink-3
 .m-shot img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .m-shot figcaption{margin-top:10px;font-size:13px;font-weight:500;color:var(--ink-2)}
 .m-imgs.odd>.m-shot:first-child{grid-column:1 / -1}
+/* 후기 사진 가로 스크롤 */
+.m-photos{display:flex;gap:18px;margin-top:30px;padding-bottom:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;cursor:grab}
+.m-photos.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.m-photos::-webkit-scrollbar{height:6px}.m-photos::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}.m-photos:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
+.m-photo{flex:0 0 min(340px,78%);margin:0;scroll-snap-align:start}
+.m-photo .ph{height:240px;display:flex;align-items:center;justify-content:center;background:#ECE9E2;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.m-photo .ph img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;pointer-events:none;user-select:none}
+.m-photo h5{margin:18px 0 8px;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.m-photo p{font-size:14.5px;font-weight:300;line-height:1.85;color:var(--ink-2)}
 .m-others{margin-top:60px;padding-top:40px;border-top:1px solid var(--line)}
 .m-others h4{font-size:17px;font-weight:700;margin-bottom:12px}
 .others li{list-style:none}
@@ -653,6 +662,10 @@ const P = {
       process:[{src:"img/shots/twosome-12.jpg",cap:"사용성 테스트"},{src:"img/shots/twosome-18.jpg",cap:"아이트래킹"},
                {src:"img/shots/twosome-28.jpg",cap:"벤치마킹"},{src:"img/shots/twosome-31.jpg",cap:"프로토타이핑"}]},
     // 프로젝트 후기 → 상세 팝업 '귀하고 이로운 경험'
+    proto:"https://www.figma.com/proto/0SxNM9JnoMWrtw5ZI1BdZI/TEAM-아귀?node-id=2-2&t=LTBufPZ8lZO9vRSn-1",   // 개선안 프로토타입 → '프로토타입 보기' 버튼
+    // 후기 사진 (가로 스크롤). title/text를 채우면 사진 아래에 제목·여담이 붙음
+    reviewPhotos:[{src:"img/review/twosome-1.jpg",title:"",text:""},{src:"img/review/twosome-2.jpg",title:"",text:""},
+                  {src:"img/review/twosome-3.jpg",title:"",text:""},{src:"img/review/twosome-4.jpg",title:"",text:""}],
     review:"이번 프로젝트를 통해 기획자의 생각과 실제 사용자의 행동에는 차이가 있을 수 있다는 것을 배웠습니다. 사용성 테스트와 아이트래킹을 진행하며 막연하게 느꼈던 불편함을 객관적인 근거로 설명하고, 이를 구체적인 개선안으로 발전시키는 경험을 할 수 있었습니다. 특히 개선 전후의 사용성을 비교하면서 작은 구조적 변화만으로도 사용자 경험이 크게 달라질 수 있다는 점이 인상 깊었습니다. 이를 계기로 문제를 발견하는 것뿐만 아니라, 해결책의 효과까지 검증할 수 있는 기획의 중요성을 배웠습니다.",
     others:["medi","nop","oreum"], cats:["nurungji","fried"]},
 
@@ -768,7 +781,7 @@ const P = {
    - 2026.09 이후 시작한 프로젝트는 Claude 추가 (기간 앞부분으로 자동 판단)
    - 프로젝트마다 더 쓴 도구가 있으면 EXTRA_TOOLS에 (예: twosome:["PowerPoint"]) */
 const COMMON_TOOLS = ["Figma","ChatGPT","Notion"];
-const EXTRA_TOOLS = { twosome:["Excel"], medi:["Excel"] };
+const EXTRA_TOOLS = { twosome:["Excel","PowerPoint"], medi:["Excel"] };
 const toolsFor=(id,period)=>{const [y,m]=(period.match(/(\d{4})\.(\d{2})/)||[,0,0]).slice(1).map(Number);
   return [...COMMON_TOOLS, ...(y*100+m>=202609?["Claude"]:[]), ...(EXTRA_TOOLS[id]||[])];};
 /* 화면설계서(스토리보드) PDF — storyboards/ 안, 파일명 '백귀리_프로젝트명_SB' (KHIDI는 스토리보드 없음) */
@@ -807,7 +820,7 @@ const SB = [
 ];
 SB.forEach(([id,base,kind,role,others])=>{
   const b=P[base], f=FILE_ID[base];
-  P[id]={...b, type:"스토리보드", kind, award:"", role: role || b.role,   /* 담당 역할: 따로 적지 않으면 해당 프로젝트와 같게 */ others, cats:["jook"], deck:null, site:null, shots:null, review:null,
+  P[id]={...b, type:"스토리보드", kind, award:"", role: role || b.role,   /* 담당 역할: 따로 적지 않으면 해당 프로젝트와 같게 */ others, cats:["jook"], deck:null, site:null, proto:null, shots:null, review:null, reviewPhotos:null,
     cover:`img/boards/board-${f}-cover.png`,
     images:{board:Array.from({length:BOARDS[f]},(_,i)=>`img/boards/board-${f}-${i+2}.png`)},
     card:b.card.replace(/(보고서|기획서|제안서)$/,"스토리보드"),
@@ -815,6 +828,11 @@ SB.forEach(([id,base,kind,role,others])=>{
     tags:[...b.tags.filter(t=>t!=="입선").slice(0,2),"화면설계"]};
 });
 P.sb_nop.wip=true;   // 놉 스토리보드: 제작 중 (미리보기 칸에 '제작중')
+/* 투썸하트 스토리보드: PPT로 작성 → Figma·Notion·ChatGPT 빼고, 담당 역할 줄 없음, 역량은 스토리보드 작업 기준 */
+Object.assign(P.sb_twosome,{
+  tools:P.twosome.tools.filter(t=>!["Figma","Notion","ChatGPT"].includes(t)),
+  noRole:true,
+  skills:"정보구조도(IA) 작성 · 유즈케이스 시나리오 작성 · 화면 흐름 설계 · 화면 정의 및 기능 명세 · 인터랙션 정의"});
 /* 아직 진행 중인 프로젝트: 카드 문서유형 태그 옆에 '진행중' 표시 */
 ["sb_nop","hana","sb_hana","khidi"].forEach(id=>P[id].ongoing=true);
 /* 스토리보드 진행 인원: 전체 프로젝트 인원 중 화면설계서를 작성한 인원 (각 SB 표지의 '작성자' 기준) → "2/6명" */
@@ -1170,7 +1188,10 @@ function linkBtn(label,url,ink){return `<a class="btn" href="${url?encodeURI(url
 function buttons(p){const deck=(p.deck?linkBtn("발표자료 보기",p.deck):"")+(p.site?linkBtn("웹사이트 보기",p.site):"");
   // 화면설계서가 여러 개면(오름: 웹·모바일) 버튼도 여러 개
   const boards=(p.boards||[{label:"화면설계서 전체 보기",url:p.boardPdf}]).map(b=>linkBtn(b.label,b.url)).join("");
-  return p.type==="제안서"?`<div class="m-btns">${linkBtn("제안서 전체 보기",p.pdf,true)}${deck}</div>`:`<div class="m-btns">${linkBtn("프로젝트 전체 보기",p.pdf,true)}${boards}${deck}</div>`;}
+  const proto=p.proto?linkBtn("프로토타입 보기",p.proto):"";
+  return p.type==="제안서"?`<div class="m-btns">${linkBtn("제안서 전체 보기",p.pdf,true)}${deck}</div>`:`<div class="m-btns">${linkBtn("프로젝트 전체 보기",p.pdf,true)}${boards}${proto}${deck}</div>`;}
+/* 후기 사진: 회색 칸 안에 사진 전체가 보이게, 가로 스크롤 (제목·여담은 있을 때만) */
+const reviewPhotos=list=>!list||!list.length?"":`<div class="m-photos" tabindex="0" aria-label="후기 사진, 옆으로 넘겨 보기">${list.map(s=>`<figure class="m-photo"><div class="ph"><img src="${s.src}" alt="${s.title||"프로젝트 후기 사진"}" loading="lazy" draggable="false"></div>${s.title?`<h5>${s.title}</h5>`:""}${s.text?`<p>${s.text}</p>`:""}</figure>`).join("")}</div>`;
 function renderModal(id){
   const p=P[id],im=p.images||{},a4=p.type==="제안서";
   /* 미리보기 이미지 칸: 블록마다 빈 칸 4개를 2×2로 (이미지는 나중에 채우기) */
@@ -1191,7 +1212,7 @@ function renderModal(id){
       <div class="m-text"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>${gallery(sh.process)}</div>`
       // 프로젝트 후기 (작성한 프로젝트만)
       +(p.review?`<div class="m-block"><div class="m-why-h"><h3>귀하고 이로운 경험</h3><small>프로젝트 후기</small></div>
-      <div class="m-text"><p>${p.review}</p></div></div>`:"");
+      <div class="m-text"><p>${p.review}</p></div>${reviewPhotos(p.reviewPhotos)}</div>`:"");
   }
   /* 1행: 썸네일 | 소개·버튼(버튼 아랫선 = 썸네일 아랫선), 2행: 프로젝트명·정보표(왼쪽 열) */
   ms.innerHTML=`<div class="m-head"><p class="lbl">프로젝트 자세히 보기</p></div>
@@ -1199,7 +1220,7 @@ function renderModal(id){
       <div class="m-cover">${p.cover?`<img src="${p.cover}" alt="">`:`<span>${p.short}</span>`}</div>
       <div class="m-intro"><h5>프로젝트 소개</h5><p>${p.intro}</p>${buttons(p)}</div>
       <div class="m-row2"><h3 class="m-title" id="mTitle">${PLAIN(p.title)}</h3>
-        <dl class="m-info">${p.award?infoRow("수상",p.award,"award"):""}${infoRow("기간",p.period)}${infoRow("구분",p.type)}${infoRow("역량",p.skills,"skills")}${infoRow("사용 도구",toolChips(p.tools),"tool-logos")}${infoRow("진행 인원",(p.people||"").split("—")[0].trim())}${infoRow("담당 역할",p.role)}${infoRow("한 줄 소개",p.one)}</dl></div>
+        <dl class="m-info">${p.award?infoRow("수상",p.award,"award"):""}${infoRow("기간",p.period)}${infoRow("구분",p.type)}${infoRow("역량",p.skills,"skills")}${infoRow("사용 도구",toolChips(p.tools),"tool-logos")}${infoRow("진행 인원",(p.people||"").split("—")[0].trim())}${p.noRole?"":infoRow("담당 역할",p.role)}${infoRow("한 줄 소개",p.one)}</dl></div>
     </div>
     ${body}
     <div style="margin-top:40px">${buttons(p)}</div>
@@ -1208,6 +1229,12 @@ function renderModal(id){
   ms.scrollTop=0;
   fitTitle();
   $$("[data-switch]",ms).forEach(a=>a.onclick=e=>{e.preventDefault();renderModal(a.dataset.switch);});
+  // 후기 사진 줄: 마우스로 잡아 끌어서도 넘길 수 있게 (터치는 기본 스크롤)
+  $$(".m-photos",ms).forEach(el=>{let x0=0,s0=0,down=false;
+    el.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;down=true;x0=e.clientX;s0=el.scrollLeft;el.setPointerCapture(e.pointerId);});
+    el.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>3)el.classList.add("drag");el.scrollLeft=s0-dx;});
+    const up=()=>{if(!down)return;down=false;el.classList.remove("drag");};
+    el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);});
   $$("[data-nofile]",ms).forEach(a=>a.onclick=e=>{e.preventDefault();toast("PDF 파일이 곧 연결될 예정이에요");});
   $("#backBap").onclick=()=>{closeModal(); if(modalFrom==="main")go("bap","all");};
 }
