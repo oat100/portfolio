@@ -285,8 +285,8 @@ footer p .foot-opt{display:block;margin-top:6px;font-size:12px;color:var(--ink-3
 .tag{align-self:flex-start;font-size:12.5px;font-weight:500;padding:5px 14px;border:1px solid var(--ink);color:var(--ink);border-radius:999px}
 .tag-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 /* 진행중 딱지: 썸네일 왼쪽 위 (수상 트로피는 오른쪽 위) */
-.ing-badge{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;background:var(--leaf);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.ing-badge i{width:7px;height:7px;border-radius:50%;background:#fff;animation:ingPulse 1.8s ease-in-out infinite}
+.ing-badge{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:5px 14px;border:1px solid var(--leaf);color:var(--leaf);background:#EDEDE0;border-radius:999px}   /* 예전 진행중 태그와 같은 모양 (썸네일 위라 배경만 불투명) */
+.ing-badge i{width:6px;height:6px;border-radius:50%;background:var(--leaf);animation:ingPulse 1.8s ease-in-out infinite}
 .m-cover{position:relative}
 @keyframes ingPulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.ing-badge i{animation:none}}
