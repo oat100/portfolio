@@ -816,7 +816,7 @@ SB.forEach(([id,base,kind,role,others])=>{
 });
 P.sb_nop.wip=true;   // 놉 스토리보드: 제작 중 (미리보기 칸에 '제작중')
 /* 아직 진행 중인 프로젝트: 카드 문서유형 태그 옆에 '진행중' 표시 */
-["sb_nop","hana","khidi"].forEach(id=>P[id].ongoing=true);
+["sb_nop","hana","sb_hana","khidi"].forEach(id=>P[id].ongoing=true);
 /* 스토리보드 진행 인원: 전체 프로젝트 인원 중 화면설계서를 작성한 인원 (각 SB 표지의 '작성자' 기준) → "2/6명" */
 const SB_WRITERS={sb_twosome:["김아현","백귀리"], sb_medi:["백귀리","윤다은","한수현"], sb_nop:["백귀리"],
   sb_oreum:["이준석","백귀리"], sb_hana:["김아현","백귀리","한수현"]};
