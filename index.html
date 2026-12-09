@@ -690,10 +690,18 @@ const P = {
       "시세 검색, 이미지 번역, 지도, 환율 계산과 신고 등 기존 해결 방식을 비교한 뒤, 여러 도구를 오가는 부담을 줄이는 통합 서비스 방향을 설정했습니다. 가격과 상점 정보를 빠르게 이해할 수 있도록 신호등 색상의 판단 정보와 스캔 중심의 확인 방식을 제안했습니다.",
       "최종적으로 이용 과정을 상점 입장 전·입장 후·결제로 나누고, 각 단계에 필요한 핵심 기능을 배치했습니다. 시세 확인부터 상점 선택, 메뉴·영수증 확인과 거스름돈 계산까지 이어지는 흐름을 사용자 여정으로 정리했습니다."],
     site:"https://nfuoah.github.io/nop./",   // 프로젝트 웹사이트 → '웹사이트 보기' 버튼
-    // 상세 팝업 미리보기: 원본 기획서(이백배_직무2) 쪽을 이미지로 (img/shots/)
-    shots:{why:[{src:"img/shots/nop-02.jpg"},{src:"img/shots/nop-03.jpg"},{src:"img/shots/nop-04.jpg"},{src:"img/shots/nop-05.jpg"}],
-      process:[{src:"img/shots/nop-07.jpg",cap:"벤치마킹"},{src:"img/shots/nop-08.jpg",cap:"차별점"},
-               {src:"img/shots/nop-09.jpg",cap:"핵심 기능"},{src:"img/shots/nop-10.jpg",cap:"사용 경험"}]},
+    // 상세 팝업 미리보기: 전체보기 PDF(백귀리_nop놉) 쪽을 이미지로 (img/shots/)
+    shots:{why:[{src:"img/shots/nopfull-03.jpg"},{src:"img/shots/nopfull-04.jpg"},{src:"img/shots/nopfull-05.jpg"},{src:"img/shots/nopfull-07.jpg"}],
+      process:[{src:"img/shots/nopfull-11.jpg",cap:"핵심 기능"},{src:"img/shots/nopfull-13.jpg",cap:"플로우차트"},
+               {src:"img/shots/nopfull-33.jpg",cap:"간판 스캔"},{src:"img/shots/nopfull-37.jpg",cap:"거스름돈 계산"}]},
+    // 후기 사진 (가로 스크롤)
+    reviewPhotos:[
+      {src:"img/review/nop-1.jpg",title:"수첩 한 장에서 시작했습니다.",
+       text:"외국인 관광객의 바가지 문제를 떠올리고, 해결 아이디어를 수첩에 바로 적어 내려갔습니다. 현지 시세 확인과 환율 계산, 스캔 화면 스케치까지 NOP의 첫 뼈대가 이 한 페이지에 담겼습니다."},
+      {src:"img/review/nop-2.jpg",title:"‘귀리의 발표쇼’를 열었습니다.",
+       text:"세 명이 언제든 모일 수 있도록 디스코드 서버를 열고 회의와 발표 준비를 이어갔습니다. 발표를 맡은 만큼 기획 의도가 잘 전달되도록 흐름을 함께 다듬었습니다."},
+      {src:"img/review/nop-3.jpg",title:"국제 어워드에서 입선했습니다.",
+       text:"제32회 커뮤니케이션디자인 국제 어워드 디지털미디어디자인 부문에서 입선했습니다. 수첩 속 메모에서 출발한 아이디어가 결실로 이어져 더욱 뜻깊었습니다."}],
     others:["oreum","hana","khidi"], cats:["team","fresh"]},
 
   medi:{type:"기획서", short:"Medi-bridge", color:["#DDEBF0","#3F6E7E"],
@@ -1242,8 +1250,8 @@ function renderModal(id){
     <div class="m-block"><div class="m-why-h"><h3>알차게 채웠습니다.</h3><small>프로젝트 도출과정</small></div>
       <div class="m-text"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>${gallery(sh.process)}</div>`
       // 프로젝트 후기 (작성한 프로젝트만)
-      +(p.review?`<div class="m-block"><div class="m-why-h"><h3>귀하고 이로운 경험</h3><small>프로젝트 후기</small></div>
-      <div class="m-text"><p>${p.review}</p></div>${reviewPhotos(p.reviewPhotos)}</div>`:"");
+      +((p.review||p.reviewPhotos)?`<div class="m-block"><div class="m-why-h"><h3>귀하고 이로운 경험</h3><small>프로젝트 후기</small></div>
+      ${p.review?`<div class="m-text"><p>${p.review}</p></div>`:""}${reviewPhotos(p.reviewPhotos)}</div>`:"");
   }
   /* 1행: 썸네일 | 소개·버튼(버튼 아랫선 = 썸네일 아랫선), 2행: 프로젝트명·정보표(왼쪽 열) */
   ms.innerHTML=`<div class="m-head"><p class="lbl">프로젝트 자세히 보기</p></div>
