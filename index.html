@@ -806,6 +806,14 @@ const P = {
     shots:{why:[{src:"img/shots/khidi-web-03.jpg"},{src:"img/shots/khidi-web-04.jpg"},{src:"img/shots/khidi-web-06.jpg"},{src:"img/shots/khidi-web-07.jpg"}],
       process:[{src:"img/shots/khidi-web-08.jpg",cap:"이용 목적별 메뉴"},{src:"img/shots/khidi-web-09.jpg",cap:"홈 화면"},
                {src:"img/shots/khidi-web-11.jpg",cap:"게시물 목록"},{src:"img/shots/khidi-web-12.jpg",cap:"공고 상세"}]},
+    // 후기 사진 (가로 스크롤)
+    reviewPhotos:[
+      {src:"img/review/khidi-1.jpg",title:"머리를 맞대고 다듬었습니다.",
+       text:"카페에 노트북을 나란히 펼쳐 놓고 팀원과 함께 발표자료를 만들었습니다. 둘이서 진행한 프로젝트인 만큼 서로의 의견을 바로바로 나누며 내용을 다듬었습니다."},
+      {src:"img/review/khidi-2.jpg",title:"고민의 과정을 제안서로 엮었습니다.",
+       text:"요구사항 분석부터 화면 개선안, 사업관리 계획까지 고민한 내용을 제안서 한 권에 담았습니다. 두툼하게 인쇄된 제안서를 보며 그동안 쌓아온 과정을 실감했습니다."},
+      {src:"img/review/khidi-3.jpg",title:"웃으며 발표를 마쳤습니다.",
+       text:"“홈페이지 사용법부터 익혀야 할까요?”라는 질문으로 시작하는 발표를 통해 KHIDI 홈페이지의 개선 방향을 제안했습니다. 발표 화면 앞에서 함께 사진을 남기며 프로젝트를 마무리했습니다."}],
     others:["twosome","medi","nop"], cats:["fried"]},
 };
 
@@ -863,7 +871,8 @@ SB.forEach(([id,base,kind,role,others])=>{
     title:b.title.replace(/(보고서|기획서|제안서)$/,"스토리보드"),
     tags:[...b.tags.filter(t=>t!=="입선").slice(0,2),"화면설계"]};
 });
-P.sb_nop.wip=true;   // 놉 스토리보드: 제작 중 (미리보기 칸에 '제작중')
+P.nop.boards=[];     // 놉 기획서: '화면설계서 전체 보기' 버튼 없음 (다시 넣으려면 이 줄만 지우기)
+P.sb_nop.wip=true;  // 놉 스토리보드: 제작 중 (미리보기 칸에 '제작중')
 /* 스토리보드 공통: 역량은 스토리보드 작업 기준으로 통일, Notion 빼기, 담당 역할 줄 없음
    (기간·진행 인원·한 줄 소개는 프로젝트별 값 그대로) */
 ["sb_twosome","sb_medi","sb_nop","sb_oreum","sb_hana"].forEach(id=>Object.assign(P[id],{
