@@ -340414,3 +340414,62 @@ trailer
 startxref
 11153936
 %%EOF
+1 0 obj
+<< /Length 1023
+     /Subtype /XML
+     /Type /Metadata
+  >>
+stream
+<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+      xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+      xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">
+      <xmp:CreatorTool>Figma</xmp:CreatorTool>
+      <pdf:Producer>Figma</pdf:Producer>
+      <xmp:CreateDate>2026-11-17T23:14:28Z</xmp:CreateDate>
+      <xmp:ModifyDate>2026-11-17T23:14:28Z</xmp:ModifyDate>
+      <xmp:MetadataDate>2026-11-17T23:14:28Z</xmp:MetadataDate>
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">백귀리_oreum오름_SB</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:language>
+        <rdf:Bag>
+          <rdf:li>ko-kr</rdf:li>
+        </rdf:Bag>
+      </dc:language>
+      <pdfuaid:part>1</pdfuaid:part>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
+endstream
+endobj
+36420 0 obj
+<< /ModDate (D\07220261117231428Z)
+     /Producer (Figma)
+     /CreationDate (D\07220261117231428Z)
+     /Creator (Figma)
+     /Title <FEFFBC31ADC0B9AC005F006F007200650075006DC624B984005F00530042>
+  >>
+endobj
+xref
+1 1
+0011882499 00000 n 
+36420 1
+0011883616 00000 n 
+trailer
+<< /Info 36420 0 R
+   /ID [ (113\07220444) (113\07220444) ]
+   /Root 36419 0 R
+   /Size 36421
+   /Prev 11153936
+>>
+startxref
+11883837
+%%EOF

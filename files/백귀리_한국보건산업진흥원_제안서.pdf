@@ -1138817,3 +1138817,62 @@ trailer
 startxref
 54171942
 %%EOF
+1 0 obj
+<< /Length 1043
+     /Subtype /XML
+     /Type /Metadata
+  >>
+stream
+<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+      xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+      xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">
+      <xmp:CreatorTool>Figma</xmp:CreatorTool>
+      <pdf:Producer>Figma</pdf:Producer>
+      <xmp:CreateDate>2026-12-09T09:06:16Z</xmp:CreateDate>
+      <xmp:ModifyDate>2026-12-09T09:06:16Z</xmp:ModifyDate>
+      <xmp:MetadataDate>2026-12-09T09:06:16Z</xmp:MetadataDate>
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">백귀리_한국보건산업진흥원_제안서</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:language>
+        <rdf:Bag>
+          <rdf:li>en</rdf:li>
+        </rdf:Bag>
+      </dc:language>
+      <pdfuaid:part>1</pdfuaid:part>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
+endstream
+endobj
+129367 0 obj
+<< /ModDate (D\07220261209090616Z)
+     /Producer (Figma)
+     /CreationDate (D\07220261209090616Z)
+     /Creator (Figma)
+     /Title <FEFFBC31ADC0B9AC005FD55CAD6DBCF4AC74C0B0C5C5C9C4D765C6D0005FC81CC548C11C>
+  >>
+endobj
+xref
+1 1
+0056759447 00000 n 
+129367 1
+0056760584 00000 n 
+trailer
+<< /Info 129367 0 R
+   /ID [ (1683\072533) (1683\072533) ]
+   /Root 129366 0 R
+   /Size 129368
+   /Prev 54171942
+>>
+startxref
+56760818
+%%EOF

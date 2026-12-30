@@ -252326,3 +252326,62 @@ trailer
 startxref
 11883505
 %%EOF
+1 0 obj
+<< /Length 1023
+     /Subtype /XML
+     /Type /Metadata
+  >>
+stream
+<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about=""
+      xmlns:dc="http://purl.org/dc/elements/1.1/"
+      xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+      xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+      xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">
+      <xmp:CreatorTool>Figma</xmp:CreatorTool>
+      <pdf:Producer>Figma</pdf:Producer>
+      <xmp:CreateDate>2026-12-09T02:32:28Z</xmp:CreateDate>
+      <xmp:ModifyDate>2026-12-09T02:32:28Z</xmp:ModifyDate>
+      <xmp:MetadataDate>2026-12-09T02:32:28Z</xmp:MetadataDate>
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">백귀리_medi-bridge_SB</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:language>
+        <rdf:Bag>
+          <rdf:li>ko-kr</rdf:li>
+        </rdf:Bag>
+      </dc:language>
+      <pdfuaid:part>1</pdfuaid:part>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
+endstream
+endobj
+27114 0 obj
+<< /ModDate (D\07220261209023228Z)
+     /Producer (Figma)
+     /CreationDate (D\07220261209023228Z)
+     /Creator (Figma)
+     /Title <FEFFBC31ADC0B9AC005F006D006500640069002D006200720069006400670065005F00530042>
+  >>
+endobj
+xref
+1 1
+0012425946 00000 n 
+27114 1
+0012427063 00000 n 
+trailer
+<< /Info 27114 0 R
+   /ID [ (574\0726239) (574\0726239) ]
+   /Root 27113 0 R
+   /Size 27115
+   /Prev 11883505
+>>
+startxref
+12427300
+%%EOF
