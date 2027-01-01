@@ -860,12 +860,13 @@ const SB = [
 SB.forEach(([id,base,kind,role,others])=>{
   const b=P[base], f=FILE_ID[base];
   P[id]={...b, type:"스토리보드", kind, award:"", role: role || b.role,   /* 담당 역할: 따로 적지 않으면 해당 프로젝트와 같게 */ others, cats:["jook"], deck:null, site:null, proto:null, shots:null, review:null, reviewPhotos:null,
-    cover:`img/boards/board-${f}-cover.png`,
+    cover:`img/boards/board-${f}-cover.png?v=20270102`,   // 화면설계서 PDF 첫 장 (그림을 바꾸면 v 숫자도 바꾸기)
     images:{board:Array.from({length:BOARDS[f]},(_,i)=>`img/boards/board-${f}-${i+2}.png`)},
     card:b.card.replace(/(보고서|기획서|제안서)$/,"스토리보드"),
     title:b.title.replace(/(보고서|기획서|제안서)$/,"스토리보드"),
     tags:[...b.tags.filter(t=>t!=="입선").slice(0,2),"화면설계"]};
 });
+P.sb_oreum.site=P.oreum.site;   // 오름 스토리보드에도 웹사이트 보기 버튼
 P.nop.boards=[];     // 놉 기획서: 화면설계서가 없으므로 버튼 없음
 /* 스토리보드 공통: 역량은 스토리보드 작업 기준으로 통일, Notion 빼기, 담당 역할 줄 없음
    (기간·진행 인원·한 줄 소개는 프로젝트별 값 그대로) */
@@ -942,6 +943,9 @@ const TOOLS = [
 
 
 /* 이력서·자기소개서 PDF (같은 폴더의 files/ 안) */
+/* PDF 버전: PDF를 같은 파일명으로 교체할 때마다 이 숫자를 바꾸기 → 브라우저에 저장된 예전 파일 대신 새 파일이 열림 */
+const FILE_VER = "20270102";
+const fileUrl=url=>encodeURI(url)+(/^https?:/.test(url)?"":`?v=${FILE_VER}`);
 const FILES = {
   resume: "files/백귀리_이력서.pdf",
   coverLetter: "files/백귀리_자기소개서.pdf"
@@ -1120,7 +1124,7 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-go]"); if(a){e.preventDefault();go(a.dataset.go,a.dataset.cat);return;}
   const c=e.target.closest(".item[data-open], .card[data-open]"); if(c){openModal(c.dataset.open,view);return;}
   const cp=e.target.closest("[data-copy]"); if(cp){if(cp.classList.contains("ck"))bite(cp);copy(cp.dataset.copy,cp.dataset.msg);return;}
-  const f=e.target.closest("[data-file]"); if(f){const url=FILES[f.dataset.file]; if(!url){e.preventDefault();toast("파일이 곧 연결될 예정이에요");} else {f.href=encodeURI(url);f.target="_blank";}}
+  const f=e.target.closest("[data-file]"); if(f){const url=FILES[f.dataset.file]; if(!url){e.preventDefault();toast("파일이 곧 연결될 예정이에요");} else {f.href=fileUrl(url);f.target="_blank";}}
 });
 
 /* GNB 현재 위치 */
@@ -1224,7 +1228,7 @@ function infoRow(k,v,cls=""){const e=!v;
   // 수상은 형광펜처럼 강조, 수상 정보가 없으면 '-'
   const val = e ? (k==="수상" ? "-" : "추후 업데이트") : (cls==="award" ? [].concat(v).map(x=>`<span class="aw"><img class="award-ico" src="img/new/trophy.png" alt=""><mark>${x}</mark></span>`).join("") : v);
   return `<dt>${k}</dt><dd class="${e?'none':cls}">${val}</dd>`;}
-function linkBtn(label,url,ink){return `<a class="btn" href="${url?encodeURI(url):'#'}" ${url?'target="_blank" rel="noopener"':'data-nofile'}>${label}</a>`;}
+function linkBtn(label,url,ink){return `<a class="btn" href="${url?fileUrl(url):'#'}" ${url?'target="_blank" rel="noopener"':'data-nofile'}>${label}</a>`;}
 function buttons(p){const deck=(p.deck?linkBtn("발표자료 보기",p.deck):"")+(p.site?linkBtn("웹사이트 보기",p.site):"");
   // 화면설계서가 여러 개면(오름: 웹·모바일) 버튼도 여러 개
   const boards=(p.boards||[{label:"화면설계서 전체 보기",url:p.boardPdf}]).map(b=>linkBtn(b.label,b.url)).join("");
