@@ -881,11 +881,11 @@ const SB_WRITERS={sb_twosome:["김아현","백귀리"], sb_medi:["백귀리","�
   sb_oreum:["이준석","백귀리"], sb_hana:["김아현","백귀리","한수현"]};
 Object.entries(SB_WRITERS).forEach(([id,w])=>{const total=parseInt(P[id].people)||w.length;
   P[id].people=`${w.length}/${total}명 — ${w.join("·")}`;});
-/* 스토리보드 미리보기: 화면설계서 PDF에서 내용이 많은 쪽 4장씩 (img/shots/sb-*) */
+/* 스토리보드 미리보기: 화면설계서 PDF에서 내용이 많은 쪽 4장씩, 오름은 정보구조도·플로우차트 포함 6장 (img/shots/sb-*) */
 const SB_SHOTS={
   sb_twosome:["sb-twosome-04","sb-twosome-10","sb-twosome-14","sb-twosome-21"],
   sb_medi:["sb-medi-05","sb-medi-10","sb-medi-14","sb-medi-19"],
-  sb_oreum:["sb-oreum-m-14","sb-oreum-m-17","sb-oreum-m-26","sb-oreum-m-29"],
+  sb_oreum:["sb-oreum-m-03","sb-oreum-m-05","sb-oreum-m-09","sb-oreum-m-10","sb-oreum-m-15","sb-oreum-m-16"],
   sb_hana:["sb-hanav4-13","sb-hanav4-19","sb-hanav4-27","sb-hanav4-51"],
 };
 Object.entries(SB_SHOTS).forEach(([id,list])=>{P[id].shots={board:list.map(n=>({src:`img/shots/${n}.jpg`}))};});
